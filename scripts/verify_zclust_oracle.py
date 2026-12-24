@@ -3,7 +3,7 @@
 Independent oracle verification and scalability benchmark for `zclust`.
 
 Tests:
-1. Extracts real PDB protein sequences from `/Users/n283t/datasets/data/pdb/structures/divided/mmCIF/`
+1. Extracts real PDB protein sequences from `$PDB_MMCIF_ROOT` (default `./pdb/mmCIF`)
    and caches them under `~/.cache/zclust/`.
 2. Verifies **100.0% recall (0 false negatives)** and **100.0% precision** of
    `zclust pairs --exact-filter` against an independent exact all-vs-all affine-gap
@@ -35,7 +35,7 @@ from pathlib import Path
 
 from Bio.Align import PairwiseAligner, substitution_matrices
 
-PDB_MMCIF_ROOT = Path("/Users/n283t/datasets/data/pdb/structures/divided/mmCIF")
+PDB_MMCIF_ROOT = Path(os.environ.get("PDB_MMCIF_ROOT", "./pdb/mmCIF"))
 CACHE_DIR = Path.home() / ".cache" / "zclust"
 ZCLUST_BIN = Path(__file__).resolve().parent.parent / "zig-out" / "bin" / "zclust"
 
