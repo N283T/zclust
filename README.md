@@ -24,7 +24,7 @@ Built on [`zbiokit-commons`](https://github.com/N283T/zbiokit-commons) (`io/seq.
 
 ## Build & Verify
 
-Requires **Zig 0.17.1** and sibling `../zbiokit-commons`. Optional: **Lean 4.36.0** for proof verification.
+Requires **Zig 0.17.1** (`build.zig.zon` fetches the pinned public [`N283T/zbiokit-commons`](https://github.com/N283T/zbiokit-commons) `v0.11.2` dependency automatically). Optional: **Lean 4.36.0** for proof verification.
 
 ```bash
 zig fmt --check src/ build.zig
@@ -111,7 +111,7 @@ Cluster-level invariants (`zclust cluster --exact-filter`, 800 PDB sequences):
 - At `min_seq_id=0.70`, the exact Ukkonen bound (`k=2`) drops to `0` for many sequence lengths, so pruning falls to **0.73%** (while preserving **100.00% recall** by verifying all length-compatible pairs). The exact filter is most effective at **80%–99%** identity.
 - Linclust uses a **star graph** per k-mer group, so direct edge recall against an all-vs-all clique (~35–36%) is intentionally much lower than **co-clustering recall** (99.6%–100.0%).
 - Linclust scores pairs with **local** Smith-Waterman whereas `--exact-filter` scores pairs with **global** Gotoh alignment; with `--cov 0.0`, Linclust can merge sequences sharing a high-identity local domain whose global identity falls below `min_seq_id`.
-- `zclust` depends on `../zbiokit-commons` via a relative path in `build.zig.zon`.
+- `zclust` depends on [`N283T/zbiokit-commons`](https://github.com/N283T/zbiokit-commons) (`v0.11.2`, pinned in `build.zig.zon`).
 
 ## License
 
