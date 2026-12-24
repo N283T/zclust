@@ -1,5 +1,7 @@
 # zclust
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25595767.svg)](https://doi.org/10.5281/zenodo.25595767)
+
 Pure-Zig 0.17.1 **linear-time protein & nucleotide sequence clustering engine** implementing both **Linclust** (`O(N · m)`) and a **CD-HIT–style exact short-word filter mode** (`--exact-filter`), backed by a **pure Lean 4 formal proof** of the q-gram and length-ratio lower bounds.
 
 Built on [`zbiokit-commons`](https://github.com/N283T/zbiokit-commons) (`io/seq.zig`, `io/file.zig`, `thread.zig`, `simd.zig`). Clean-room MIT implementation (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
