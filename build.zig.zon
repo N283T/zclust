@@ -1,0 +1,21 @@
+.{
+    .name = .zclust,
+    .version = "0.1.0",
+    .fingerprint = 0xb559ff89899311cc,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{
+        .zbiokit_commons = .{
+            .path = "../zbiokit-commons",
+        },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+        "proofs",
+        "scripts",
+        "README.md",
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+    },
+}
